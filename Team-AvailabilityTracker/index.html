@@ -1,0 +1,297 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="Manage team availability with a real-time dashboard.">
+
+    <title>Team Availability Tracker</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- NAVIGATION -->
+    <header class="navbar">
+
+        <a href="#" class="logo">
+            <span class="logo-icon">W</span>
+            <span>WorkSpace</span>
+        </a>
+
+        <nav class="nav-links">
+            <a href="#dashboard">Dashboard</a>
+            <a href="#team">Team</a>
+            <a href="#about">About</a>
+        </nav>
+
+        <div class="admin-profile">
+            <span class="admin-avatar">A</span>
+            <span>Admin</span>
+        </div>
+
+    </header>
+
+
+    <!-- MAIN -->
+    <main class="container" id="dashboard">
+
+        <!-- WELCOME -->
+        <section class="welcome-section">
+
+            <div>
+                <p class="eyebrow">TEAM MANAGEMENT SYSTEM</p>
+
+                <h1>Team Availability Tracker</h1>
+
+                <p class="welcome-description">
+                    Monitor your team's availability,
+                    manage members and stay connected.
+                </p>
+            </div>
+
+            <div class="date-card">
+                <span>Today's Date</span>
+                <h3 id="currentDate">Loading...</h3>
+            </div>
+
+        </section>
+
+
+        <!-- DATABASE CONNECTION -->
+        <div class="connection-status">
+            <span class="connection-dot" id="connectionDot"></span>
+            <span id="connectionText">Connecting to Firebase...</span>
+        </div>
+
+
+        <!-- STATISTICS -->
+        <section class="stats-grid">
+
+            <article class="stat-card">
+
+                <div class="stat-top">
+                    <span>Total Members</span>
+                    <span class="stat-icon purple">👥</span>
+                </div>
+
+                <h2 id="totalCount">0</h2>
+
+                <p>Registered team members</p>
+
+            </article>
+
+
+            <article class="stat-card">
+
+                <div class="stat-top">
+                    <span>Available</span>
+                    <span class="stat-icon green">✓</span>
+                </div>
+
+                <h2 id="availableCount">0</h2>
+
+                <p>Ready to work</p>
+
+            </article>
+
+
+            <article class="stat-card">
+
+                <div class="stat-top">
+                    <span>Busy</span>
+                    <span class="stat-icon orange">●</span>
+                </div>
+
+                <h2 id="busyCount">0</h2>
+
+                <p>Currently occupied</p>
+
+            </article>
+
+        </section>
+
+
+        <!-- TEAM SECTION -->
+        <section class="team-section" id="team">
+
+            <div class="section-heading">
+
+                <div>
+                    <h2>Current Team Availability</h2>
+
+                    <p>
+                        Manage your team members and their status.
+                    </p>
+                </div>
+
+                <button class="primary-btn" id="addMemberBtn">
+                    + Add Member
+                </button>
+
+            </div>
+
+
+            <!-- SEARCH -->
+            <div class="search-box">
+
+                <span>⌕</span>
+
+                <input
+                    type="search"
+                    id="searchInput"
+                    placeholder="Search team members..."
+                >
+
+            </div>
+
+
+            <!-- TEAM TABLE -->
+            <div class="table-wrapper">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>Team Member</th>
+                            <th>Role</th>
+                            <th>Status</th>
+                            <th>Availability</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="teamList">
+
+                        <tr>
+                            <td colspan="5" class="loading-cell">
+                                Loading team members...
+                            </td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+
+            <div class="table-footer">
+
+                <span id="memberSummary">
+                    Showing 0 members
+                </span>
+
+                <span id="lastUpdated">
+                    Waiting for database...
+                </span>
+
+            </div>
+
+        </section>
+
+
+        <!-- ABOUT -->
+        <section class="about-section" id="about">
+
+            <div>
+                <p class="eyebrow">ABOUT THE PROJECT</p>
+
+                <h2>Work smarter together.</h2>
+
+                <p>
+                    Team Availability Tracker is a modern
+                    team management application that allows
+                    administrators to monitor team members'
+                    availability in real time.
+                </p>
+
+                <p>
+                    Every availability change is synchronized
+                    with Firebase Firestore and reflected
+                    on the dashboard.
+                </p>
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- ADD MEMBER MODAL -->
+    <div class="modal" id="memberModal">
+
+        <div class="modal-content">
+
+            <button
+                class="close-btn"
+                id="closeModal"
+                type="button"
+                aria-label="Close"
+            >×</button>
+
+            <h2>Add New Team Member</h2>
+
+            <p class="modal-description">
+                Enter the details of your new team member.
+            </p>
+
+            <form id="memberForm">
+
+                <label for="memberName">Full Name</label>
+
+                <input
+                    type="text"
+                    id="memberName"
+                    placeholder="Enter full name"
+                    maxlength="60"
+                    required
+                >
+
+                <label for="memberRole">Job Role</label>
+
+                <input
+                    type="text"
+                    id="memberRole"
+                    placeholder="Enter job role"
+                    maxlength="60"
+                    required
+                >
+
+                <button
+                    type="submit"
+                    class="primary-btn submit-btn"
+                    id="submitMemberBtn"
+                >
+                    Add Team Member
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+
+    <!-- TOAST -->
+    <div class="toast" id="toast" role="status"></div>
+
+
+    <!-- FOOTER -->
+    <footer>
+        <p>
+            © 2026 Team Availability Tracker.
+            All Rights Reserved.
+        </p>
+    </footer>
+
+
+    <!-- FIREBASE APPLICATION -->
+    <script type="module" src="script.js"></script>
+
+</body>
+</html>
